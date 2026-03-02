@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Array Operations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 40px;
+        }
+        .container {
+            background: #fff;
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        p {
+            font-size: 16px;
+        }
+        span {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Array Based Web Page</h2>
+
+    <p>Array: <span id="array"></span></p>
+    <p>Sum of Numbers: <span id="sum"></span></p>
+    <p>Largest Number: <span id="largest"></span></p>
+    <p>Reversed Array: <span id="reverse"></span></p>
+</div>
+
+<script>
+
+    const numbers = [10, 25, 7, 42, 18, 30];
+
+
+    const sum = numbers.reduce((total, num) => total + num, 0);
+
+
+    const largest = Math.max(...numbers);
+
+    const reversedArray = [...numbers].reverse();
+
+    document.getElementById("array").innerText = numbers.join(", ");
+    document.getElementById("sum").innerText = sum;
+    document.getElementById("largest").innerText = largest;
+    document.getElementById("reverse").innerText = reversedArray.join(", ");
+</script>
+
+</body>
+</html>

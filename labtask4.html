@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Array of Objects</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f3;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Details</h2>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Marks</th>
+        </tr>
+        <tbody id="studentTable"></tbody>
+    </table>
+
+    <div class="result">
+        <p>Average Marks: <span class="highlight" id="average"></span></p>
+        <p>Topper Student: <span class="highlight" id="topper"></span></p>
+    </div>
+</div>
+
+<script>
+
+    const students = [
+        { name: "ALI", marks: 85 },
+        { name: "Saud", marks: 92 },
+        { name: "TAHA", marks: 78 }
+    ];
+
+    let totalMarks = 0;
+    let topper = students[0];
+
+    const tableBody = document.getElementById("studentTable");
+
+
+    for (let i = 0; i < students.length; i++) {
+        const row = `<tr>
+                        <td>${students[i].name}</td>
+                        <td>${students[i].marks}</td>
+                     </tr>`;
+        tableBody.innerHTML += row;
+
+        totalMarks += students[i].marks;
+
+     
+        if (students[i].marks > topper.marks) {
+            topper = students[i];
+        }
+    }
+
+    const averageMarks = totalMarks / students.length;
+
+
+    document.getElementById("average").innerText = averageMarks.toFixed(2);
+    document.getElementById("topper").innerText = topper.name + " (" + topper.marks + ")";
+</script>
+
+</body>
+</html>
